@@ -5,28 +5,61 @@ const DESKTOP_COVER = publicAsset('assets/loading/portfolio-cover.png')
 const DESKTOP_FRAME = publicAsset('assets/loading/plush-computer.png')
 const MOBILE_COVER = publicAsset('assets/loading/portfolio-cover-mobile.png')
 const MOBILE_FRAME = publicAsset('assets/loading/plush-phone.png')
-const HERO_IMAGES = [
+const SHARED_HOME_IMAGES = [
+  publicAsset('assets/profile/badge-photo.png'),
   publicAsset('assets/hero/title.png'),
+  publicAsset('assets/directory/1.png'),
+  publicAsset('assets/directory/2.png'),
+  publicAsset('assets/directory/3.png'),
+  publicAsset('assets/ui/directory-button-default.png'),
+  publicAsset('assets/ui/directory-button-hover.png'),
+  publicAsset('assets/profile/wechat-qr.png'),
+]
+const DESKTOP_HERO_IMAGES = [
   publicAsset('assets/hero/person.png'),
-  publicAsset('assets/hero/mobile/scene.png'),
   publicAsset('assets/hero/hero-background.png'),
+  publicAsset('assets/hero/red-bird.png'),
+  publicAsset('assets/hero/green-bird.png'),
+  publicAsset('assets/hero/offer.png'),
+  publicAsset('assets/hero/exclamation.png'),
+  publicAsset('assets/hero/orange-line.png'),
+  publicAsset('assets/hero/blue-line.png'),
+]
+const MOBILE_HERO_IMAGES = [
+  publicAsset('assets/hero/mobile/scene.png'),
+  publicAsset('assets/hero/mobile/background.png'),
+  publicAsset('assets/hero/mobile/red-bird.png'),
+  publicAsset('assets/hero/mobile/green-bird.png'),
+  publicAsset('assets/hero/mobile/offer-ribbons.png'),
+  publicAsset('assets/hero/mobile/exclamation.png'),
 ]
 
 function preloadImage(src) {
-  return new Promise(resolve => {
+  return new Promise((resolve, reject) => {
     const image = new Image()
     let settled = false
-    const finish = () => {
+    const finish = error => {
       if (settled) return
       settled = true
       window.clearTimeout(timeout)
-      resolve()
+      image.onload = null
+      image.onerror = null
+      if (error) reject(error)
+      else resolve()
     }
-    const timeout = window.setTimeout(finish, 6000)
-    image.onload = finish
-    image.onerror = finish
+    const timeout = window.setTimeout(() => finish(new Error(`Timed out loading ${src}`)), 20000)
+    image.onload = async () => {
+      if (!image.naturalWidth) return finish(new Error(`Could not load ${src}`))
+      try {
+        await image.decode?.()
+        finish()
+      } catch (error) {
+        finish(error)
+      }
+    }
+    image.onerror = () => finish(new Error(`Could not load ${src}`))
     image.src = src
-    if (image.complete) finish()
+    if (image.complete && image.naturalWidth) image.onload()
   })
 }
 
@@ -52,21 +85,36 @@ export default function PortfolioIntro({ onFinish }) {
     let frame
     let visualStartedAt = null
     let resourcesDone = false
+    let failed = false
     const fontReady = document.fonts?.ready?.catch(() => {}) ?? Promise.resolve()
-    const images = [cover, frameImage, ...HERO_IMAGES].map(preloadImage)
+    const imageSources = [cover, frameImage, ...SHARED_HOME_IMAGES, ...(isMobile ? MOBILE_HERO_IMAGES : DESKTOP_HERO_IMAGES)]
+    const images = imageSources.map(src => preloadImage(src).then(() => {
+      if (active) loaded += 1
+      return true
+    }, () => {
+      if (active) loaded += 1
+      failed = true
+      return false
+    }))
     const resources = [...images, fontReady]
     let loaded = 0
 
-    Promise.all(images.slice(0, 2)).then(() => {
-      if (!active) return
+    Promise.all(images.slice(0, 2)).then(results => {
+      if (!active || results.includes(false)) return
       visualStartedAt = performance.now()
       setVisualReady(true)
     })
 
-    Promise.all(resources.map(resource => Promise.resolve(resource).then(() => {
+    Promise.all(resources).then(async () => {
       if (!active) return
       loaded += 1
-    }))).then(() => {
+      if (failed) {
+        phaseRef.current = 'error'
+        setPhase('error')
+        return
+      }
+      await new Promise(resolve => window.requestAnimationFrame(() => window.requestAnimationFrame(resolve)))
+      if (!active) return
       resourcesDone = true
     })
 
@@ -74,10 +122,10 @@ export default function PortfolioIntro({ onFinish }) {
       if (!active || phaseRef.current !== 'loading') return
       if (visualStartedAt !== null) {
         const elapsed = performance.now() - visualStartedAt
-        const revealProgress = Math.min(100, elapsed / 1100 * 100)
-        const loadedProgress = loaded / resources.length * 100
+        const revealProgress = Math.min(95, elapsed / 1500 * 95)
+        const loadedProgress = loaded / resources.length * 95
         setProgress(previous => Math.max(previous, Math.round(Math.min(revealProgress, loadedProgress))))
-        if (resourcesDone && elapsed >= 1100) {
+        if (resourcesDone && elapsed >= 1500) {
           setProgress(100)
           timer = window.setTimeout(() => {
             if (!active || phaseRef.current !== 'loading') return
@@ -96,7 +144,7 @@ export default function PortfolioIntro({ onFinish }) {
       window.clearTimeout(timer)
       window.cancelAnimationFrame(frame)
     }
-  }, [cover, frameImage])
+  }, [cover, frameImage, isMobile])
 
   useEffect(() => {
     if (phase !== 'ready') return undefined
@@ -135,6 +183,10 @@ export default function PortfolioIntro({ onFinish }) {
         <div className="portfolio-intro__progress-meta"><span>正在打开作品集</span><span>{progress}%</span></div>
         <div className="portfolio-intro__progress-track"><span style={{ width: `${progress}%` }} /></div>
       </div>
+      {phase === 'error' && <div className="portfolio-intro__error" role="alert">
+        <span>部分图片加载失败，请检查网络后重试。</span>
+        <button type="button" onClick={() => window.location.reload()}>重新加载</button>
+      </div>}
     </div>
   </div>
 }
