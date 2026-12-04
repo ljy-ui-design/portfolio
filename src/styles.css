@@ -525,3 +525,23 @@
   .portfolio-intro__spinner{width:14px;height:14px}
   .portfolio-intro__progress{width:100%;margin-top:6px}
 }
+
+/* On phones these two project headers sit over the light fade of their artwork. */
+@media(max-width:700px){
+  .detail-page.detail-page-visual .detail-hero.purple,
+  .detail-page.detail-page-ip .detail-hero.navy{color:#392921}
+  .detail-page.detail-page-visual .detail-hero.purple .detail-hero-kicker{color:#6845a4}
+  .detail-page.detail-page-visual .detail-hero.purple .detail-hero-subtitle,
+  .detail-page.detail-page-visual .detail-hero.purple .detail-hero-intro{color:#554565}
+  .detail-page.detail-page-visual .detail-hero.purple .detail-hero-meta dt{color:#746678}
+  .detail-page.detail-page-ip .detail-hero.navy .detail-hero-kicker{color:#147b72}
+  .detail-page.detail-page-ip .detail-hero.navy .detail-hero-subtitle,
+  .detail-page.detail-page-ip .detail-hero.navy .detail-hero-intro{color:#3c625c}
+  .detail-page.detail-page-ip .detail-hero.navy .detail-hero-meta dt{color:#5a716c}
+  .detail-page.detail-page-visual .detail-hero.purple .detail-hero-meta dd,
+  .detail-page.detail-page-ip .detail-hero.navy .detail-hero-meta dd{color:#392921}
+  .detail-page.detail-page-visual .detail-hero.purple .detail-hero-number,
+  .detail-page.detail-page-ip .detail-hero.navy .detail-hero-number{color:rgba(57,41,33,.12)}
+  .detail-page.detail-page-visual .detail-hero.purple .detail-hero-divider,
+  .detail-page.detail-page-ip .detail-hero.navy .detail-hero-divider{background:rgba(57,41,33,.18)}
+}
