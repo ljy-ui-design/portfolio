@@ -13,11 +13,12 @@ import PillNav from './PillNav'
 import Lanyard from './Lanyard'
 import MeasureMode from './MeasureMode'
 import PortfolioIntro from './PortfolioIntro'
+import { pageHref, publicAsset } from './sitePaths'
 
-const numberedGallery = (folder, count) => Array.from({length: count}, (_, index) => `/assets/portfolio/${folder}/${index + 1}.webp`)
+const numberedGallery = (folder, count) => Array.from({length: count}, (_, index) => publicAsset(`assets/portfolio/${folder}/${index + 1}.webp`))
 
 const projects = [
-  { slug: 'work', title: '工作内容', subtitle: '从真实需求走向完整交付', type: 'WORK PROJECTS', image: '/assets/directory/1.png', tone: 'mint', count: '34 PAGES', contents: ['游戏化运营活动', '会员体系与联合活动', '运营视觉与海报创作'], tags: ['UI 设计', '运营活动', '商业视觉'], intro: '整理真实工作项目中的活动页面、会员体系、运营视觉与商业设计，呈现从需求理解到视觉交付的完整过程。', gallery: numberedGallery('work', 34), sections: [
+  { slug: 'work', title: '工作内容', subtitle: '从真实需求走向完整交付', type: 'WORK PROJECTS', image: publicAsset('assets/directory/1.png'), tone: 'mint', count: '34 PAGES', contents: ['游戏化运营活动', '会员体系与联合活动', '运营视觉与海报创作'], tags: ['UI 设计', '运营活动', '商业视觉'], intro: '整理真实工作项目中的活动页面、会员体系、运营视觉与商业设计，呈现从需求理解到视觉交付的完整过程。', gallery: numberedGallery('work', 34), sections: [
     {id: 'dragon-boat', label: '端午节游戏化运营', start: 0},
     {id: 'online-earnings', label: '酷我音乐网赚', start: 6},
     {id: 'member-upgrade', label: '会员升级活动', start: 13},
@@ -26,12 +27,12 @@ const projects = [
     {id: 'fashion-week', label: '时装周跨界活动', start: 26},
     {id: 'ai-posters', label: 'AI 海报创作', start: 31},
   ] },
-  { slug: 'visual', title: '视觉设计', subtitle: '让视觉表达更清晰、更有吸引力', type: 'VISUAL DESIGN', image: '/assets/directory/2.png', tone: 'purple', count: '11 PAGES', contents: ['活动页视觉设计', '运营海报与弹窗', '图标与视觉延展'], tags: ['活动 H5', '海报设计', '视觉延展'], intro: '以音乐与运营活动为核心，展示活动页、闪屏、弹窗、海报、图标及多场景视觉延展。', gallery: numberedGallery('visual', 11), sections: [
+  { slug: 'visual', title: '视觉设计', subtitle: '让视觉表达更清晰、更有吸引力', type: 'VISUAL DESIGN', image: publicAsset('assets/directory/2.png'), tone: 'purple', count: '11 PAGES', contents: ['活动页视觉设计', '运营海报与弹窗', '图标与视觉延展'], tags: ['活动 H5', '海报设计', '视觉延展'], intro: '以音乐与运营活动为核心，展示活动页、闪屏、弹窗、海报、图标及多场景视觉延展。', gallery: numberedGallery('visual', 11), sections: [
     {id: 'activity-pages', label: '活动页视觉设计', start: 0},
     {id: 'campaign-visuals', label: '运营海报与弹窗', start: 4},
     {id: 'visual-extension', label: '图标与视觉延展', start: 8},
   ] },
-  { slug: 'ip', title: 'IP设计', subtitle: '让角色与场景建立独特记忆', type: 'IP DESIGN', image: '/assets/directory/3.png', tone: 'navy', count: '9 PAGES', contents: ['耶音 YAYIN', '角色设定与表情', '三维场景与应用'], tags: ['角色设定', 'IP 延展', '3D 设计'], intro: '围绕 QQ 音乐概念 IP「耶音 YAYIN」，呈现设计理念、角色设定、表情延展、三维场景与应用成果。', gallery: numberedGallery('ip', 9), sections: [
+  { slug: 'ip', title: 'IP设计', subtitle: '让角色与场景建立独特记忆', type: 'IP DESIGN', image: publicAsset('assets/directory/3.png'), tone: 'navy', count: '9 PAGES', contents: ['耶音 YAYIN', '角色设定与表情', '三维场景与应用'], tags: ['角色设定', 'IP 延展', '3D 设计'], intro: '围绕 QQ 音乐概念 IP「耶音 YAYIN」，呈现设计理念、角色设定、表情延展、三维场景与应用成果。', gallery: numberedGallery('ip', 9), sections: [
     {id: 'yayin', label: '耶音 YAYIN', start: 0},
     {id: 'character-system', label: '角色设定与表情', start: 3},
     {id: 'scene-application', label: '三维场景与应用', start: 6},
@@ -39,16 +40,16 @@ const projects = [
 ]
 
 const siteNavItems = [
-  {label: '首页', href: '/'},
-  {label: '关于我', href: '/#about'},
-  {label: '精选项目', href: '/#work'},
-  {label: '联系我', href: '/#contact'}
+  {label: '首页', href: pageHref()},
+  {label: '关于我', href: pageHref('#about')},
+  {label: '精选项目', href: pageHref('#work')},
+  {label: '联系我', href: pageHref('#contact')}
 ]
 
 const detailNavItems = [
-  {label: '工作内容', href: '/?project=work'},
-  {label: '视觉设计', href: '/?project=visual'},
-  {label: 'IP设计', href: '/?project=ip'}
+  {label: '工作内容', href: pageHref('?project=work')},
+  {label: '视觉设计', href: pageHref('?project=visual')},
+  {label: 'IP设计', href: pageHref('?project=ip')}
 ]
 
 const contactJumpKey = 'portfolio-contact-jump-once'
@@ -109,10 +110,10 @@ function SiteHeader({ detail = false, logoToResume = false, activeIndex, project
 
   return <div className="site-header shell">
     <PillNav
-      logo={detail ? <ArrowLeft className="nav-back-icon" aria-hidden="true"/> : <img className="nav-profile-photo" src="/assets/profile/badge-photo.png" alt=""/>}
+      logo={detail ? <ArrowLeft className="nav-back-icon" aria-hidden="true"/> : <img className="nav-profile-photo" src={publicAsset('assets/profile/badge-photo.png')} alt=""/>}
       logoAlt={detail ? '返回首页精选项目' : logoToResume ? '查看刘纪远个人简历' : '刘纪远作品集首页'}
-      logoHref={detail ? '/#work' : logoToResume ? '/?resume=1' : '/'}
-      brandHref={detail ? '/#work' : '/'}
+      logoHref={detail ? pageHref('#work') : logoToResume ? pageHref('?resume=1') : pageHref()}
+      brandHref={detail ? pageHref('#work') : pageHref()}
       brandText={detail ? projectTitle : 'LIU JIYUAN — PORTFOLIO 2026'}
       items={detail ? detailNavItems : siteNavItems}
       defaultActiveIndex={initialActiveIndex}
@@ -161,8 +162,8 @@ function useBadgeTextures() {
     let active = true
     Promise.all([
       document.fonts?.ready || Promise.resolve(),
-      loadTextureImage('/assets/profile/badge-photo.png'),
-      loadTextureImage('/assets/profile/wechat-qr.png')
+      loadTextureImage(publicAsset('assets/profile/badge-photo.png')),
+      loadTextureImage(publicAsset('assets/profile/wechat-qr.png'))
     ]).then(([, photo, qr]) => {
       if (!active) return
       const width = 1024
@@ -402,7 +403,7 @@ function App() {
               style={{ width: '100%', height: '100%', display: 'block' }}
             >
               <TiltedCard altText="视觉作品集 2026" rotateAmplitude={7} scaleOnHover={1.025} glare={0.1} shadow={0.12} parallax={0.35}>
-                <TiltedCardLayer depth={14}><img src="/assets/hero/title.png" alt="视觉作品集 2026" draggable="false"/></TiltedCardLayer>
+                <TiltedCardLayer depth={14}><img src={publicAsset('assets/hero/title.png')} alt="视觉作品集 2026" draggable="false"/></TiltedCardLayer>
               </TiltedCard>
             </Magnet>
           </h1>
@@ -447,15 +448,15 @@ function App() {
             <TiltedCardLayer depth={10}>
               <div className="scene-group">
                 <picture className="hero-scene-media">
-                  <source media="(max-width: 700px)" srcSet="/assets/hero/mobile/scene.png"/>
-                  <img className="hero-scene" src="/assets/hero/person.png" alt="坐在电脑前创作的卡通人物"/>
+                  <source media="(max-width: 700px)" srcSet={publicAsset('assets/hero/mobile/scene.png')}/>
+                  <img className="hero-scene" src={publicAsset('assets/hero/person.png')} alt="坐在电脑前创作的卡通人物"/>
                 </picture>
-                <picture><source media="(max-width: 700px)" srcSet="/assets/hero/mobile/red-bird.png"/><img className="bird bird-red" src="/assets/hero/red-bird.png" alt=""/></picture>
-                <picture><source media="(max-width: 700px)" srcSet="/assets/hero/mobile/green-bird.png"/><img className="bird bird-green" src="/assets/hero/green-bird.png" alt=""/></picture>
-                <img className="motion-line motion-line-warm" src="/assets/hero/orange-line.png" alt=""/>
-                <img className="motion-line motion-line-blue" src="/assets/hero/blue-line.png" alt=""/>
-                <picture><source media="(max-width: 700px)" srcSet="/assets/hero/mobile/offer-ribbons.png"/><img className="offer" src="/assets/hero/offer.png" alt="offer 信封"/></picture>
-                <picture><source media="(max-width: 700px)" srcSet="/assets/hero/mobile/exclamation.png"/><img className="exclamation-image-pop" src="/assets/hero/exclamation.png" alt=""/></picture>
+                <picture><source media="(max-width: 700px)" srcSet={publicAsset('assets/hero/mobile/red-bird.png')}/><img className="bird bird-red" src={publicAsset('assets/hero/red-bird.png')} alt=""/></picture>
+                <picture><source media="(max-width: 700px)" srcSet={publicAsset('assets/hero/mobile/green-bird.png')}/><img className="bird bird-green" src={publicAsset('assets/hero/green-bird.png')} alt=""/></picture>
+                <img className="motion-line motion-line-warm" src={publicAsset('assets/hero/orange-line.png')} alt=""/>
+                <img className="motion-line motion-line-blue" src={publicAsset('assets/hero/blue-line.png')} alt=""/>
+                <picture><source media="(max-width: 700px)" srcSet={publicAsset('assets/hero/mobile/offer-ribbons.png')}/><img className="offer" src={publicAsset('assets/hero/offer.png')} alt="offer 信封"/></picture>
+                <picture><source media="(max-width: 700px)" srcSet={publicAsset('assets/hero/mobile/exclamation.png')}/><img className="exclamation-image-pop" src={publicAsset('assets/hero/exclamation.png')} alt=""/></picture>
               </div>
             </TiltedCardLayer>
           </TiltedCard>
@@ -516,9 +517,9 @@ function App() {
         <h2>作品集目录</h2>
         <p>按照完整作品集的章节顺序，浏览工作项目、视觉设计与 IP 设计。</p>
       </header>
-        <div className="directory-grid">{projects.map((p, i) => <a href={`/?project=${p.slug}`} className={`directory-card ${p.tone}`} key={p.title}>
+        <div className="directory-grid">{projects.map((p, i) => <a href={pageHref(`?project=${p.slug}`)} className={`directory-card ${p.tone}`} key={p.title}>
           <div className="directory-cover"><img src={p.image} alt={`${p.title}章节封面`}/><span>0{i+1}</span></div>
-          <div className="directory-copy"><div className="directory-meta"><span>{p.type}</span><span>{p.count}</span></div><h3>{p.title}</h3><ul>{p.contents.map(item=><li key={item}>{item}</li>)}</ul><span className="directory-entry-button" aria-label="点击进入章节"><img className="button-default" src="/assets/ui/directory-button-default.png" alt="点击进入章节"/><img className="button-hover" src="/assets/ui/directory-button-hover.png" alt=""/></span></div>
+          <div className="directory-copy"><div className="directory-meta"><span>{p.type}</span><span>{p.count}</span></div><h3>{p.title}</h3><ul>{p.contents.map(item=><li key={item}>{item}</li>)}</ul><span className="directory-entry-button" aria-label="点击进入章节"><img className="button-default" src={publicAsset('assets/ui/directory-button-default.png')} alt="点击进入章节"/><img className="button-hover" src={publicAsset('assets/ui/directory-button-hover.png')} alt=""/></span></div>
         </a>)}</div></AnimatedContent>
       </div>
     </section>
@@ -532,14 +533,14 @@ function App() {
           <p>如果你正在寻找一位有想法、懂落地、对视觉保持热情的 UI 视觉设计师，欢迎联系我。</p>
         </div>
         <figure className="contact-qr-card">
-          <img src="/assets/profile/wechat-qr.png" alt="刘纪远微信二维码" />
+          <img src={publicAsset('assets/profile/wechat-qr.png')} alt="刘纪远微信二维码" />
           <figcaption><span>WECHAT / QR</span><b>微信扫码联系</b></figcaption>
         </figure>
       </header>
       <div className="contact-info-grid">
         <CopyContactCard label="PHONE" displayValue="132 7541 0532" copyValue="13275410532" icon={Phone}/>
         <CopyContactCard label="EMAIL" displayValue="2228547022@qq.com" copyValue="2228547022@qq.com" icon={Mail}/>
-        <a className="contact-info-card contact-info-static" href="/?resume=1"><span>RESUME</span><strong>查看个人简历</strong><FileText size={22}/></a>
+        <a className="contact-info-card contact-info-static" href={pageHref('?resume=1')}><span>RESUME</span><strong>查看个人简历</strong><FileText size={22}/></a>
       </div>
       <div className="contact-footer"><span>LIU JIYUAN · UI / VISUAL DESIGNER</span><span>PORTFOLIO / 2026</span></div>
     </AnimatedContent></div></footer>
@@ -555,14 +556,14 @@ function ResumePage() {
       <header className="resume-heading">
         <div><span>PERSONAL RESUME / 2026</span><h1>个人简历</h1><p>刘纪远 · UI / VISUAL DESIGNER</p></div>
         <div className="resume-actions">
-          <a href="/assets/resume/liu-jiyuan-resume.pdf" target="_blank" rel="noreferrer">打开原始 PDF</a>
-          <a className="resume-download" href="/assets/resume/liu-jiyuan-resume.pdf" download="刘纪远个人简历.pdf">下载简历</a>
+          <a href={publicAsset('assets/resume/liu-jiyuan-resume.pdf')} target="_blank" rel="noreferrer">打开原始 PDF</a>
+          <a className="resume-download" href={publicAsset('assets/resume/liu-jiyuan-resume.pdf')} download="刘纪远个人简历.pdf">下载简历</a>
         </div>
       </header>
       <figure className="resume-document">
-        <img src="/assets/resume/liu-jiyuan-resume.png" alt="刘纪远个人简历，包含个人信息、教育背景、软件技能、工作经验与校园经历"/>
+        <img src={publicAsset('assets/resume/liu-jiyuan-resume.png')} alt="刘纪远个人简历，包含个人信息、教育背景、软件技能、工作经验与校园经历"/>
       </figure>
-      <footer className="resume-footer"><span>LIU JIYUAN · PORTFOLIO 2026</span><a href="/">返回作品集首页</a></footer>
+      <footer className="resume-footer"><span>LIU JIYUAN · PORTFOLIO 2026</span><a href={pageHref()}>返回作品集首页</a></footer>
     </section>
   </main>
 }
@@ -651,7 +652,7 @@ function ProjectDetail({project}) {
         className={section ? 'detail-section-anchor' : undefined}
       ><img src={src} alt={`${project.title} 项目图 ${index+1}`}/></figure>
     })}</section>
-    <footer className="detail-footer"><div className="shell"><div><span>NEXT STEP</span><h2>喜欢这个项目？<br/>欢迎聊聊更多细节。</h2></div><a href="/#contact" onClick={markContactJump}>联系我 <ArrowUpRight/></a></div></footer>
+    <footer className="detail-footer"><div className="shell"><div><span>NEXT STEP</span><h2>喜欢这个项目？<br/>欢迎聊聊更多细节。</h2></div><a href={pageHref('#contact')} onClick={markContactJump}>联系我 <ArrowUpRight/></a></div></footer>
   </main>
 }
 

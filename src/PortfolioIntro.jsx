@@ -1,14 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react'
+import { publicAsset } from './sitePaths'
 
-const DESKTOP_COVER = '/assets/loading/portfolio-cover.png'
-const DESKTOP_FRAME = '/assets/loading/plush-computer.png'
-const MOBILE_COVER = '/assets/loading/portfolio-cover-mobile.png'
-const MOBILE_FRAME = '/assets/loading/plush-phone.png'
+const DESKTOP_COVER = publicAsset('assets/loading/portfolio-cover.png')
+const DESKTOP_FRAME = publicAsset('assets/loading/plush-computer.png')
+const MOBILE_COVER = publicAsset('assets/loading/portfolio-cover-mobile.png')
+const MOBILE_FRAME = publicAsset('assets/loading/plush-phone.png')
 const HERO_IMAGES = [
-  '/assets/hero/title.png',
-  '/assets/hero/person.png',
-  '/assets/hero/mobile/scene.png',
-  '/assets/hero/hero-background.png',
+  publicAsset('assets/hero/title.png'),
+  publicAsset('assets/hero/person.png'),
+  publicAsset('assets/hero/mobile/scene.png'),
+  publicAsset('assets/hero/hero-background.png'),
 ]
 
 function preloadImage(src) {
