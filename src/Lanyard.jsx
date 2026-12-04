@@ -452,7 +452,7 @@ const paintFlipButton = (canvas, label, hovered) => {
   ctx.strokeStyle = '#ff7a36';
   ctx.stroke();
   ctx.fillStyle = hovered ? '#ffffff' : '#ff7a36';
-  ctx.font = `800 ${Math.round(height * 0.43)}px "Noto Sans SC", sans-serif`;
+  ctx.font = `800 ${Math.round(height * 0.43)}px "Noto Sans SC Variable", sans-serif`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(label, x + width / 2, y + height / 2 + height * 0.01);

@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import ReactDOM from 'react-dom/client'
+import '@fontsource-variable/nunito'
+import '@fontsource-variable/noto-sans-sc'
 import { ArrowLeft, ArrowUpRight, FileText, Mail, Phone } from 'lucide-react'
 import './styles.css'
 import DotGrid from './DotGrid'
@@ -209,21 +211,21 @@ function useBadgeTextures() {
       roundedRect(frontCtx, 58, 150, 908, 720, 46)
       frontCtx.stroke()
       frontCtx.fillStyle = '#d86427'
-      frontCtx.font = '800 24px Nunito, sans-serif'
+      frontCtx.font = '800 24px Nunito Variable, sans-serif'
       frontCtx.letterSpacing = '5px'
       frontCtx.fillText("HELLO, I'M", 82, 965)
       frontCtx.fillStyle = '#392921'
-      frontCtx.font = '900 70px "Noto Sans SC", sans-serif'
+      frontCtx.font = '900 70px "Noto Sans SC Variable", sans-serif'
       frontCtx.fillText('刘纪远', 78, 1048)
       frontCtx.fillStyle = '#775d46'
-      frontCtx.font = '700 28px Nunito, sans-serif'
+      frontCtx.font = '700 28px Nunito Variable, sans-serif'
       frontCtx.fillText('UI / VISUAL DESIGNER', 82, 1110)
       frontCtx.strokeStyle = 'rgba(125,84,37,.22)'
       frontCtx.lineWidth = 2
       frontCtx.beginPath(); frontCtx.moveTo(82, 1230); frontCtx.lineTo(942, 1230); frontCtx.stroke()
       frontCtx.fillStyle = '#856c55'
       frontCtx.letterSpacing = '0px'
-      frontCtx.font = '700 33px Nunito, sans-serif'
+      frontCtx.font = '700 33px Nunito Variable, sans-serif'
       frontCtx.fillText('PHONE', 82, 1302)
       frontCtx.fillText('132 7541 0532', 230, 1302)
       frontCtx.fillText('EMAIL', 82, 1362)
@@ -233,10 +235,10 @@ function useBadgeTextures() {
       const backCtx = back.getContext('2d')
       fillCard(backCtx)
       backCtx.fillStyle = '#b8663d'
-      backCtx.font = '800 24px Nunito, sans-serif'
+      backCtx.font = '800 24px Nunito Variable, sans-serif'
       backCtx.fillText('CONTACT CARD', 72, 105)
       backCtx.fillStyle = '#392921'
-      backCtx.font = '900 70px "Noto Sans SC", sans-serif'
+      backCtx.font = '900 70px "Noto Sans SC Variable", sans-serif'
       backCtx.textAlign = 'center'
       backCtx.fillText('保持联系', width / 2, 220)
       backCtx.fillStyle = '#fff'
@@ -244,17 +246,17 @@ function useBadgeTextures() {
       backCtx.fill()
       if (qr) backCtx.drawImage(qr, 220, 322, 584, 584)
       backCtx.fillStyle = '#392921'
-      backCtx.font = '700 34px "Noto Sans SC", sans-serif'
+      backCtx.font = '700 34px "Noto Sans SC Variable", sans-serif'
       backCtx.fillText('扫码添加微信', width / 2, 1020)
       backCtx.fillStyle = '#856c55'
-      backCtx.font = '800 21px Nunito, sans-serif'
+      backCtx.font = '800 21px Nunito Variable, sans-serif'
       backCtx.fillText('LIU JIYUAN · UI / VISUAL DESIGNER', width / 2, 1090)
       backCtx.strokeStyle = 'rgba(125,84,37,.22)'
       backCtx.lineWidth = 2
       backCtx.beginPath(); backCtx.moveTo(92, 1180); backCtx.lineTo(932, 1180); backCtx.stroke()
       backCtx.textAlign = 'left'
       backCtx.fillStyle = '#775d46'
-      backCtx.font = '700 25px Nunito, sans-serif'
+      backCtx.font = '700 25px Nunito Variable, sans-serif'
       backCtx.fillText('PHONE  132 7541 0532', 92, 1260)
       backCtx.fillText('EMAIL   2228547022@qq.com', 92, 1320)
 
