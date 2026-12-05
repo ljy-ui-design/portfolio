@@ -112,7 +112,7 @@ function SiteHeader({ detail = false, logoToResume = false, activeIndex, project
 
   return <div className="site-header shell">
     <PillNav
-      logo={detail ? <ArrowLeft className="nav-back-icon" aria-hidden="true"/> : <img className="nav-profile-photo" src={publicAsset('assets/profile/badge-photo.png')} alt=""/>}
+      logo={detail ? <ArrowLeft className="nav-back-icon" aria-hidden="true"/> : <img className="nav-profile-photo" src={publicAsset('assets/profile/badge-photo.webp')} alt=""/>}
       logoAlt={detail ? '返回首页精选项目' : logoToResume ? '查看刘纪远个人简历' : '刘纪远作品集首页'}
       logoHref={detail ? pageHref('#work') : logoToResume ? pageHref('?resume=1') : pageHref()}
       brandHref={detail ? pageHref('#work') : pageHref()}
@@ -164,7 +164,7 @@ function useBadgeTextures() {
     let active = true
     Promise.all([
       document.fonts?.ready || Promise.resolve(),
-      loadTextureImage(publicAsset('assets/profile/badge-photo.png')),
+      loadTextureImage(publicAsset('assets/profile/badge-photo.webp')),
       loadTextureImage(publicAsset('assets/profile/wechat-qr.png'))
     ]).then(([, photo, qr]) => {
       if (!active) return
@@ -406,7 +406,7 @@ function App() {
               style={{ width: '100%', height: '100%', display: 'block' }}
             >
               <TiltedCard altText="视觉作品集 2026" rotateAmplitude={7} scaleOnHover={1.025} glare={0.1} shadow={0.12} parallax={0.35}>
-                <TiltedCardLayer depth={14}><img src={publicAsset('assets/hero/title.png')} alt="视觉作品集 2026" draggable="false"/></TiltedCardLayer>
+                <TiltedCardLayer depth={14}><img src={publicAsset('assets/hero/title.webp')} alt="视觉作品集 2026" draggable="false"/></TiltedCardLayer>
               </TiltedCard>
             </Magnet>
           </h1>
@@ -451,14 +451,14 @@ function App() {
             <TiltedCardLayer depth={10}>
               <div className="scene-group">
                 <picture className="hero-scene-media">
-                  <source media="(max-width: 700px)" srcSet={publicAsset('assets/hero/mobile/scene.png')}/>
-                  <img className="hero-scene" src={publicAsset('assets/hero/person.png')} alt="坐在电脑前创作的卡通人物"/>
+                  <source media="(max-width: 700px)" srcSet={publicAsset('assets/hero/mobile/scene.webp')}/>
+                  <img className="hero-scene" src={publicAsset('assets/hero/person.webp')} alt="坐在电脑前创作的卡通人物"/>
                 </picture>
                 <picture><source media="(max-width: 700px)" srcSet={publicAsset('assets/hero/mobile/red-bird.png')}/><img className="bird bird-red" src={publicAsset('assets/hero/red-bird.png')} alt=""/></picture>
                 <picture><source media="(max-width: 700px)" srcSet={publicAsset('assets/hero/mobile/green-bird.png')}/><img className="bird bird-green" src={publicAsset('assets/hero/green-bird.png')} alt=""/></picture>
                 <img className="motion-line motion-line-warm" src={publicAsset('assets/hero/orange-line.png')} alt=""/>
                 <img className="motion-line motion-line-blue" src={publicAsset('assets/hero/blue-line.png')} alt=""/>
-                <picture><source media="(max-width: 700px)" srcSet={publicAsset('assets/hero/mobile/offer-ribbons.png')}/><img className="offer" src={publicAsset('assets/hero/offer.png')} alt="offer 信封"/></picture>
+                <picture><source media="(max-width: 700px)" srcSet={publicAsset('assets/hero/mobile/offer-ribbons.webp')}/><img className="offer" src={publicAsset('assets/hero/offer.png')} alt="offer 信封"/></picture>
                 <picture><source media="(max-width: 700px)" srcSet={publicAsset('assets/hero/mobile/exclamation.png')}/><img className="exclamation-image-pop" src={publicAsset('assets/hero/exclamation.png')} alt=""/></picture>
               </div>
             </TiltedCardLayer>
@@ -521,7 +521,7 @@ function App() {
         <p>按照完整作品集的章节顺序，浏览工作项目、视觉设计与 IP 设计。</p>
       </header>
         <div className="directory-grid">{projects.map((p, i) => <a href={projectHref(p.slug)} className={`directory-card ${p.tone}`} key={p.title}>
-          <div className="directory-cover"><img src={p.image} alt={`${p.title}章节封面`}/><span>0{i+1}</span></div>
+          <div className="directory-cover"><img src={p.image} alt={`${p.title}章节封面`} loading="lazy" decoding="async"/><span>0{i+1}</span></div>
           <div className="directory-copy"><div className="directory-meta"><span>{p.type}</span><span>{p.count}</span></div><h3>{p.title}</h3><ul>{p.contents.map(item=><li key={item}>{item}</li>)}</ul><span className="directory-entry-button" aria-label="点击进入章节"><img className="button-default" src={publicAsset('assets/ui/directory-button-default.png')} alt="点击进入章节"/><img className="button-hover" src={publicAsset('assets/ui/directory-button-hover.png')} alt=""/></span></div>
         </a>)}</div></AnimatedContent>
       </div>
@@ -536,7 +536,7 @@ function App() {
           <p>如果你正在寻找一位有想法、懂落地、对视觉保持热情的 UI 视觉设计师，欢迎联系我。</p>
         </div>
         <figure className="contact-qr-card">
-          <img src={publicAsset('assets/profile/wechat-qr.png')} alt="刘纪远微信二维码" />
+          <img src={publicAsset('assets/profile/wechat-qr.png')} alt="刘纪远微信二维码" loading="lazy" decoding="async" />
           <figcaption><span>WECHAT / QR</span><b>微信扫码联系</b></figcaption>
         </figure>
       </header>
@@ -564,7 +564,7 @@ function ResumePage() {
         </div>
       </header>
       <figure className="resume-document">
-        <img src={publicAsset('assets/resume/liu-jiyuan-resume.png')} alt="刘纪远个人简历，包含个人信息、教育背景、软件技能、工作经验与校园经历"/>
+        <img src={publicAsset('assets/resume/liu-jiyuan-resume.png')} alt="刘纪远个人简历，包含个人信息、教育背景、软件技能、工作经验与校园经历" loading="lazy" decoding="async"/>
       </figure>
       <footer className="resume-footer"><span>LIU JIYUAN · PORTFOLIO 2026</span><a href={pageHref()}>返回作品集首页</a></footer>
     </section>
@@ -653,7 +653,7 @@ function ProjectDetail({project}) {
         key={src}
         id={section ? `${project.slug}-${section.id}` : undefined}
         className={section ? 'detail-section-anchor' : undefined}
-      ><img src={src} alt={`${project.title} 项目图 ${index+1}`}/></figure>
+      ><img src={src} alt={`${project.title} 项目图 ${index+1}`} loading="lazy" decoding="async"/></figure>
     })}</section>
     <footer className="detail-footer"><div className="shell"><div><span>NEXT STEP</span><h2>喜欢这个项目？<br/>欢迎聊聊更多细节。</h2></div><a href={pageHref('#contact')} onClick={markContactJump}>联系我 <ArrowUpRight/></a></div></footer>
   </main>
