@@ -11,7 +11,6 @@ import Magnet from './Magnet'
 import CircularText from './CircularText'
 import PillNav from './PillNav'
 import Lanyard from './Lanyard'
-import MeasureMode from './MeasureMode'
 import PortfolioIntro from './PortfolioIntro'
 import { pageHref, publicAsset } from './sitePaths'
 
@@ -391,7 +390,6 @@ function App() {
     {showIntro && <PortfolioIntro onFinish={() => setShowIntro(false)}/>}
     <main inert={showIntro}>
     <SiteHeader logoToResume/>
-    <MeasureMode/>
     <section className="hero" id="home">
       <DotGrid className="hero-dot-grid" baseColor="#e3cbbb" activeColor="#ff7a36" dotSize={3} gap={25} proximity={150} strength={1.15} bounce={0.65} returnDuration={0.9} shockRadius={300} shockStrength={2.25} swell={0.9} glow={0.35} opacity={0.5} clickShock={false}/>
       <div className="hero-content shell">
