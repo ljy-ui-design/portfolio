@@ -48,9 +48,11 @@ const siteNavItems = [
 
 const detailNavItems = [
   {label: '工作内容', href: pageHref('?project=work')},
-  {label: '视觉设计', href: pageHref('?project=visual')},
+  {label: '视觉设计', href: pageHref('visual/')},
   {label: 'IP设计', href: pageHref('?project=ip')}
 ]
+
+const projectHref = slug => slug === 'visual' ? pageHref('visual/') : pageHref(`?project=${slug}`)
 
 const contactJumpKey = 'portfolio-contact-jump-once'
 
@@ -366,7 +368,8 @@ function CopyContactCard({ label, displayValue, copyValue, icon: Icon }) {
 function App() {
   const [heroAccentsRevealed, setHeroAccentsRevealed] = useState(false)
   const params = new URLSearchParams(window.location.search)
-  const selectedProject = params.get('project')
+  const visualPath = /\/(visual|visual-design)$/.test(window.location.pathname.replace(/\/$/, ''))
+  const selectedProject = visualPath ? 'visual' : params.get('project')
   const detail = projects.find(project => project.slug === selectedProject)
   const [showIntro, setShowIntro] = useState(() => params.get('resume') !== '1' && !detail && !hasContactJump())
 
@@ -517,7 +520,7 @@ function App() {
         <h2>作品集目录</h2>
         <p>按照完整作品集的章节顺序，浏览工作项目、视觉设计与 IP 设计。</p>
       </header>
-        <div className="directory-grid">{projects.map((p, i) => <a href={pageHref(`?project=${p.slug}`)} className={`directory-card ${p.tone}`} key={p.title}>
+        <div className="directory-grid">{projects.map((p, i) => <a href={projectHref(p.slug)} className={`directory-card ${p.tone}`} key={p.title}>
           <div className="directory-cover"><img src={p.image} alt={`${p.title}章节封面`}/><span>0{i+1}</span></div>
           <div className="directory-copy"><div className="directory-meta"><span>{p.type}</span><span>{p.count}</span></div><h3>{p.title}</h3><ul>{p.contents.map(item=><li key={item}>{item}</li>)}</ul><span className="directory-entry-button" aria-label="点击进入章节"><img className="button-default" src={publicAsset('assets/ui/directory-button-default.png')} alt="点击进入章节"/><img className="button-hover" src={publicAsset('assets/ui/directory-button-hover.png')} alt=""/></span></div>
         </a>)}</div></AnimatedContent>

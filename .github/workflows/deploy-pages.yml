@@ -37,7 +37,7 @@ jobs:
       - name: Build portfolio
         run: pnpm build
         env:
-          GITHUB_PAGES_BASE: /${{ github.event.repository.name }}/
+          GITHUB_PAGES_BASE: ${{ github.event.repository.name == 'ljy-portfolio.github.io' && '/' || format('/{0}/', github.event.repository.name) }}
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v4
       - name: Upload site files
