@@ -4,9 +4,9 @@ import { publicAsset } from './sitePaths'
 const DESKTOP_COVER = publicAsset('assets/loading/portfolio-cover.webp')
 const DESKTOP_FRAME = publicAsset('assets/loading/plush-computer.webp')
 const MOBILE_COVER = publicAsset('assets/loading/portfolio-cover-mobile.png')
-const MOBILE_FRAME = publicAsset('assets/loading/plush-phone.webp')
+const MOBILE_FRAME = publicAsset('assets/loading/plush-phone-small.webp')
 const SHARED_HOME_IMAGES = [
-  publicAsset('assets/profile/badge-photo.webp'),
+  publicAsset('assets/profile/nav-avatar.webp'),
   publicAsset('assets/hero/title.webp'),
 ]
 const DESKTOP_HERO_IMAGES = [
@@ -14,7 +14,7 @@ const DESKTOP_HERO_IMAGES = [
   publicAsset('assets/hero/hero-background.webp'),
 ]
 const MOBILE_HERO_IMAGES = [
-  publicAsset('assets/hero/mobile/scene.webp'),
+  publicAsset('assets/hero/mobile/scene-small.webp'),
   publicAsset('assets/hero/mobile/background.webp'),
 ]
 
@@ -58,6 +58,7 @@ export default function PortfolioIntro({ onFinish }) {
   const isMobile = useRef(window.matchMedia('(max-width: 700px)').matches).current
   const cover = isMobile ? MOBILE_COVER : DESKTOP_COVER
   const frameImage = isMobile ? MOBILE_FRAME : DESKTOP_FRAME
+  const revealDuration = isMobile ? 900 : 1500
   const [progress, setProgress] = useState(0)
   const [visualReady, setVisualReady] = useState(false)
   const [phase, setPhase] = useState('loading')
@@ -103,10 +104,10 @@ export default function PortfolioIntro({ onFinish }) {
       if (!active || phaseRef.current !== 'loading') return
       if (visualStartedAt !== null) {
         const elapsed = performance.now() - visualStartedAt
-        const revealProgress = Math.min(95, elapsed / 1500 * 95)
+        const revealProgress = Math.min(95, elapsed / revealDuration * 95)
         const loadedProgress = loaded / images.length * 95
         setProgress(previous => Math.max(previous, Math.round(Math.min(revealProgress, loadedProgress))))
-        if (resourcesDone && elapsed >= 1500) {
+        if (resourcesDone && elapsed >= revealDuration) {
           setProgress(100)
           timer = window.setTimeout(() => {
             if (!active || phaseRef.current !== 'loading') return
@@ -125,7 +126,7 @@ export default function PortfolioIntro({ onFinish }) {
       window.clearTimeout(timer)
       window.cancelAnimationFrame(frame)
     }
-  }, [cover, frameImage, isMobile])
+  }, [cover, frameImage, isMobile, revealDuration])
 
   useEffect(() => {
     if (phase !== 'ready') return undefined

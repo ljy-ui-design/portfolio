@@ -112,7 +112,7 @@ function SiteHeader({ detail = false, logoToResume = false, activeIndex, project
 
   return <div className="site-header shell">
     <PillNav
-      logo={detail ? <ArrowLeft className="nav-back-icon" aria-hidden="true"/> : <img className="nav-profile-photo" src={publicAsset('assets/profile/badge-photo.webp')} alt=""/>}
+      logo={detail ? <ArrowLeft className="nav-back-icon" aria-hidden="true"/> : <img className="nav-profile-photo" src={publicAsset('assets/profile/nav-avatar.webp')} alt=""/>}
       logoAlt={detail ? '返回首页精选项目' : logoToResume ? '查看刘纪远个人简历' : '刘纪远作品集首页'}
       logoHref={detail ? pageHref('#work') : logoToResume ? pageHref('?resume=1') : pageHref()}
       brandHref={detail ? pageHref('#work') : pageHref()}
@@ -314,6 +314,7 @@ function InteractiveBadge() {
 
 function DesktopBadge() {
   const [showBadge, setShowBadge] = useState(() => window.matchMedia('(min-width: 701px)').matches)
+  const [nearBadge, setNearBadge] = useState(false)
 
   useEffect(() => {
     const media = window.matchMedia('(min-width: 701px)')
@@ -322,7 +323,24 @@ function DesktopBadge() {
     return () => media.removeEventListener('change', update)
   }, [])
 
-  return showBadge ? <InteractiveBadge/> : null
+  useEffect(() => {
+    if (!showBadge || nearBadge) return undefined
+    const target = document.querySelector('.about-grid')
+    if (!target || !('IntersectionObserver' in window)) {
+      setNearBadge(true)
+      return undefined
+    }
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        setNearBadge(true)
+        observer.disconnect()
+      }
+    }, { rootMargin: '500px 0px' })
+    observer.observe(target)
+    return () => observer.disconnect()
+  }, [showBadge, nearBadge])
+
+  return showBadge && nearBadge ? <InteractiveBadge/> : null
 }
 
 function CopyContactCard({ label, displayValue, copyValue, icon: Icon }) {
@@ -450,15 +468,17 @@ function App() {
             <TiltedCardLayer depth={10}>
               <div className="scene-group">
                 <picture className="hero-scene-media">
-                  <source media="(max-width: 700px)" srcSet={publicAsset('assets/hero/mobile/scene.webp')}/>
+                  <source media="(max-width: 700px)" srcSet={publicAsset('assets/hero/mobile/scene-small.webp')}/>
                   <img className="hero-scene" src={publicAsset('assets/hero/person.webp')} alt="坐在电脑前创作的卡通人物"/>
                 </picture>
-                <picture><source media="(max-width: 700px)" srcSet={publicAsset('assets/hero/mobile/red-bird.png')}/><img className="bird bird-red" src={publicAsset('assets/hero/red-bird.png')} alt=""/></picture>
-                <picture><source media="(max-width: 700px)" srcSet={publicAsset('assets/hero/mobile/green-bird.png')}/><img className="bird bird-green" src={publicAsset('assets/hero/green-bird.png')} alt=""/></picture>
-                <img className="motion-line motion-line-warm" src={publicAsset('assets/hero/orange-line.png')} alt=""/>
-                <img className="motion-line motion-line-blue" src={publicAsset('assets/hero/blue-line.png')} alt=""/>
-                <picture><source media="(max-width: 700px)" srcSet={publicAsset('assets/hero/mobile/offer-ribbons.webp')}/><img className="offer" src={publicAsset('assets/hero/offer.png')} alt="offer 信封"/></picture>
-                <picture><source media="(max-width: 700px)" srcSet={publicAsset('assets/hero/mobile/exclamation.png')}/><img className="exclamation-image-pop" src={publicAsset('assets/hero/exclamation.png')} alt=""/></picture>
+                {!showIntro && <>
+                  <picture><source media="(max-width: 700px)" srcSet={publicAsset('assets/hero/mobile/red-bird.png')}/><img className="bird bird-red" src={publicAsset('assets/hero/red-bird.png')} alt="" loading="lazy" decoding="async"/></picture>
+                  <picture><source media="(max-width: 700px)" srcSet={publicAsset('assets/hero/mobile/green-bird.png')}/><img className="bird bird-green" src={publicAsset('assets/hero/green-bird.png')} alt="" loading="lazy" decoding="async"/></picture>
+                  <img className="motion-line motion-line-warm" src={publicAsset('assets/hero/orange-line.png')} alt="" loading="lazy" decoding="async"/>
+                  <img className="motion-line motion-line-blue" src={publicAsset('assets/hero/blue-line.png')} alt="" loading="lazy" decoding="async"/>
+                  <picture><source media="(max-width: 700px)" srcSet={publicAsset('assets/hero/mobile/offer-ribbons.webp')}/><img className="offer" src={publicAsset('assets/hero/offer.png')} alt="offer 信封" loading="lazy" decoding="async"/></picture>
+                  <picture><source media="(max-width: 700px)" srcSet={publicAsset('assets/hero/mobile/exclamation.png')}/><img className="exclamation-image-pop" src={publicAsset('assets/hero/exclamation.png')} alt="" loading="lazy" decoding="async"/></picture>
+                </>}
               </div>
             </TiltedCardLayer>
           </TiltedCard>
