@@ -490,9 +490,11 @@
 /* A compact, full-screen introduction that reveals the live homepage. */
 .portfolio-intro{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;background:#fff;opacity:1;transition:opacity .2s ease}
 .portfolio-intro--finishing{opacity:0;pointer-events:none}
-.portfolio-intro__center{width:min(460px,86vw);display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(0) scale(.97);transition:opacity .28s ease,transform .55s ease}
-.portfolio-intro--visual-ready .portfolio-intro__center{opacity:1;transform:translateY(-10px) scale(1)}
+.portfolio-intro__center{width:min(460px,86vw);display:flex;flex-direction:column;align-items:center;transform:translateY(0) scale(.97);transition:transform .55s ease}
+.portfolio-intro--visual-ready .portfolio-intro__center{transform:translateY(-10px) scale(1)}
 .portfolio-intro__computer{position:relative;width:100%;aspect-ratio:3/2}
+.portfolio-intro__computer{opacity:0;transition:opacity .28s ease}
+.portfolio-intro--visual-ready .portfolio-intro__computer{opacity:1}
 .portfolio-intro__computer-image{position:relative;z-index:2;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
 .portfolio-intro__screen{position:absolute;z-index:1;left:19.2%;top:15.7%;width:59.3%;height:47.3%;overflow:hidden;border-radius:7% 7% 4% 4%;background:#fff8f2}
 .portfolio-intro__screen img{display:block;width:100%;height:100%;object-fit:cover;filter:blur(var(--intro-blur));transform:scale(1.03);transition:filter .45s ease}

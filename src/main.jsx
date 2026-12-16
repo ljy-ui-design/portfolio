@@ -10,9 +10,10 @@ import TiltedCard, { TiltedCardLayer } from './TiltedCard'
 import Magnet from './Magnet'
 import CircularText from './CircularText'
 import PillNav from './PillNav'
-import Lanyard from './Lanyard'
 import PortfolioIntro from './PortfolioIntro'
 import { pageHref, publicAsset } from './sitePaths'
+
+const Lanyard = React.lazy(() => import('./Lanyard'))
 
 const numberedGallery = (folder, count) => Array.from({length: count}, (_, index) => publicAsset(`assets/portfolio/${folder}/${index + 1}.webp`))
 
@@ -283,7 +284,7 @@ function InteractiveBadge() {
   }, [])
 
   return <div className="badge-stage lanyard-badge-stage">
-    <Lanyard
+    <React.Suspense fallback={null}><Lanyard
       className="portfolio-lanyard"
       frontImage={textures.front}
       backImage={textures.back}
@@ -306,7 +307,7 @@ function InteractiveBadge() {
       flipButtonLabel="点击联系"
       interactive
       intro={false}
-    />
+    /></React.Suspense>
     <span className="sr-only">刘纪远，UI / VISUAL DESIGNER。拖拽名片可倾斜摆动，点击可翻面查看联系方式。</span>
   </div>
 }

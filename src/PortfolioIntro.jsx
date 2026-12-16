@@ -12,20 +12,10 @@ const SHARED_HOME_IMAGES = [
 const DESKTOP_HERO_IMAGES = [
   publicAsset('assets/hero/person.webp'),
   publicAsset('assets/hero/hero-background.webp'),
-  publicAsset('assets/hero/red-bird.png'),
-  publicAsset('assets/hero/green-bird.png'),
-  publicAsset('assets/hero/offer.png'),
-  publicAsset('assets/hero/exclamation.png'),
-  publicAsset('assets/hero/orange-line.png'),
-  publicAsset('assets/hero/blue-line.png'),
 ]
 const MOBILE_HERO_IMAGES = [
   publicAsset('assets/hero/mobile/scene.webp'),
   publicAsset('assets/hero/mobile/background.webp'),
-  publicAsset('assets/hero/mobile/red-bird.png'),
-  publicAsset('assets/hero/mobile/green-bird.png'),
-  publicAsset('assets/hero/mobile/offer-ribbons.webp'),
-  publicAsset('assets/hero/mobile/exclamation.png'),
 ]
 
 function loadImageOnce(src) {
@@ -86,8 +76,8 @@ export default function PortfolioIntro({ onFinish }) {
     let frame
     let visualStartedAt = null
     let resourcesDone = false
-    const fontReady = document.fonts?.ready?.catch(() => {}) ?? Promise.resolve()
     const imageSources = [cover, frameImage, ...SHARED_HOME_IMAGES, ...(isMobile ? MOBILE_HERO_IMAGES : DESKTOP_HERO_IMAGES)]
+    let loaded = 0
     const images = imageSources.map(src => preloadImage(src).then(() => {
       if (active) loaded += 1
       return true
@@ -96,18 +86,14 @@ export default function PortfolioIntro({ onFinish }) {
       console.warn(`Image unavailable after retry: ${src}`)
       return false
     }))
-    const resources = [...images, fontReady]
-    let loaded = 0
-
     Promise.all(images.slice(0, 2)).then(() => {
       if (!active) return
       visualStartedAt = performance.now()
       setVisualReady(true)
     })
 
-    Promise.all(resources).then(async () => {
+    Promise.all(images).then(async () => {
       if (!active) return
-      loaded += 1
       await new Promise(resolve => window.requestAnimationFrame(() => window.requestAnimationFrame(resolve)))
       if (!active) return
       resourcesDone = true
@@ -118,7 +104,7 @@ export default function PortfolioIntro({ onFinish }) {
       if (visualStartedAt !== null) {
         const elapsed = performance.now() - visualStartedAt
         const revealProgress = Math.min(95, elapsed / 1500 * 95)
-        const loadedProgress = loaded / resources.length * 95
+        const loadedProgress = loaded / images.length * 95
         setProgress(previous => Math.max(previous, Math.round(Math.min(revealProgress, loadedProgress))))
         if (resourcesDone && elapsed >= 1500) {
           setProgress(100)
